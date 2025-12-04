@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ Photo Booth Experience</title>
+    <meta name="description" content="An immersive photo booth experience with countdown and printing animation">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&family=Righteous&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="background-gradient"></div>
+
+    <!-- Page 1: Welcome Screen -->
+    <div class="page active" id="page-welcome">
+        <div class="page-content">
+            <div class="booth-header">
+                <h1 class="booth-title">📸 PHOTO BOOTH</h1>
+                <p class="booth-subtitle">Create Amazing Photo Strips!</p>
+            </div>
+            <div class="polaroid-stack">
+                <div class="polaroid p1">📷</div>
+                <div class="polaroid p2">✨</div>
+                <div class="polaroid p3">🎉</div>
+            </div>
+            <button class="big-btn" id="start-btn">
+                <span class="btn-text">START PHOTO BOOTH</span>
+                <span class="btn-subtext">Press to begin!</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Page 2: Mode Selection -->
+    <div class="page" id="page-mode">
+        <div class="page-content">
+            <h2 class="page-title">Choose Your Method</h2>
+            <div class="mode-grid">
+                <button class="mode-card" id="mode-camera">
+                    <div class="mode-icon">📷</div>
+                    <div class="mode-title">Use Camera</div>
+                    <div class="mode-desc">Capture live photos</div>
+                </button>
+                <button class="mode-card" id="mode-upload">
+                    <div class="mode-icon">🖼️</div>
+                    <div class="mode-title">Upload Photos</div>
+                    <div class="mode-desc">Choose from device</div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 3: Camera Setup -->
+    <div class="page" id="page-camera-setup">
+        <div class="page-content">
+            <h2 class="page-title">Get Ready!</h2>
+            <div class="camera-preview-container">
+                <video id="camera-video" autoplay playsinline></video>
+                <canvas id="camera-canvas" class="hidden"></canvas>
+                <div class="camera-frame-overlay"></div>
+            </div>
+            <p class="instruction-text">Position yourself in the frame</p>
+            <button class="big-btn" id="ready-btn">I'M READY! 🎉</button>
+        </div>
+    </div>
+
+    <!-- Page 4: Countdown with Camera Preview -->
+    <div class="page" id="page-countdown">
+        <div class="page-content countdown-with-camera">
+            <div class="countdown-camera-container">
+                <video id="countdown-video" autoplay playsinline"></video>
+                <div class="countdown-overlay">
+                    <div class="countdown-number" id="countdown-number">3</div>
+                    <div class="countdown-text" id="countdown-text">Get Ready!</div>
+                    <div class="photo-progress">
+                        <span class="progress-text">Photo <span id="current-photo-num">1</span> of 3</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 5: Upload Interface -->
+    <div class="page" id="page-upload">
+        <div class="page-content">
+            <h2 class="page-title">Upload Photo <span id="upload-photo-num">1</span>/3</h2>
+
+            <!-- Preview Grid at Top (same style as review page) -->
+            <div class="review-grid" style="margin-bottom: 2rem;">
+                <div class="review-photo">
+                    <img id="upload-preview-0" alt="Photo 1">
+                    <span class="photo-label">Photo 1</span>
+                </div>
+                <div class="review-photo">
+                    <img id="upload-preview-1" alt="Photo 2">
+                    <span class="photo-label">Photo 2</span>
+                </div>
+                <div class="review-photo">
+                    <img id="upload-preview-2" alt="Photo 3">
+                    <span class="photo-label">Photo 3</span>
+                </div>
+            </div>
+
+            <input type="file" id="file-input" accept="image/*" multiple class="hidden">
+            <label for="file-input" class="upload-zone">
+                <div class="upload-icon">📤</div>
+                <div class="upload-text">Click to Upload</div>
+                <div class="upload-hint">or drag & drop</div>
+            </label>
+            <div class="upload-progress-dots">
+                <span class="dot" data-index="0"></span>
+                <span class="dot" data-index="1"></span>
+                <span class="dot" data-index="2"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 6: Review Photos -->
+    <div class="page" id="page-review">
+        <div class="page-content">
+            <h2 class="page-title">Your Photos Look Great! ✨</h2>
+            <div class="review-grid" id="review-grid">
+                <div class="review-photo">
+                    <img id="review-img-0" alt="Photo 1">
+                    <span class="photo-label">Photo 1</span>
+                </div>
+                <div class="review-photo">
+                    <img id="review-img-1" alt="Photo 2">
+                    <span class="photo-label">Photo 2</span>
+                </div>
+                <div class="review-photo">
+                    <img id="review-img-2" alt="Photo 3">
+                    <span class="photo-label">Photo 3</span>
+                </div>
+            </div>
+            <div class="review-actions">
+                <button class="big-btn primary" id="print-btn">
+                    <span class="btn-text">PRINT STRIP! 🖨️</span>
+                </button>
+                <button class="small-btn" id="retake-btn">↺ Start Over</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 7: Printing Animation -->
+    <div class="page" id="page-printing">
+        <div class="page-content">
+            <h2 class="page-title">Printing Your Strip...</h2>
+            <div class="printer-container">
+                <div class="printer">
+                    <div class="printer-top">
+                        <div class="printer-light"></div>
+                    </div>
+                    <div class="printer-slot">
+                        <canvas id="strip-canvas"></canvas>
+                    </div>
+                    <div class="printer-bottom"></div>
+                </div>
+            </div>
+            <div class="printing-status">
+                <div class="status-text" id="printing-status">Generating your memories...</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="print-progress"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 8: Final Result -->
+    <div class="page" id="page-result">
+        <div class="page-content">
+            <h2 class="page-title">Your Strip is Ready! 🎉</h2>
+            <div class="final-strip-container">
+                <div class="strip-display">
+                    <canvas id="final-strip-canvas"></canvas>
+                </div>
+            </div>
+            <div class="final-actions">
+                <button class="big-btn primary" id="download-btn">
+                    <span class="btn-text">💾 DOWNLOAD STRIP</span>
+                </button>
+                <button class="big-btn secondary" id="create-another-btn">
+                    <span class="btn-text">📸 CREATE ANOTHER</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
